@@ -1,0 +1,5 @@
+.audiom_core
+.vscode
+*.log
+*.pyc
+local.py
