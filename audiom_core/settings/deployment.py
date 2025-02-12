@@ -5,7 +5,7 @@ from sentry_sdk.integrations.django import DjangoIntegration
 from audiom_core.settings.base import *
 
 
-sentry_sdk.utils.MAX_STRING_LENGTH = env.int("SENTRY_MAX_STRING_LENGTH", 10000)  # type: ignore[attr-defined]
+sentry_sdk.utils.MAX_STRING_LENGTH = env.int("SENTRY_MAX_STRING_LENGTH", 10000)
 SENTRY_DSN = env.str("SENTRY_DSN")
 SENTRY_TRACES_SAMPLE_RATE = env.int("SENTRY_TRACES_SAMPLE_RATE", 0.1)
 SENTRY_PROFILES_SAMPLE_RATE = env.int("SENTRY_PROFILES_SAMPLE_RATE", 0.01)
