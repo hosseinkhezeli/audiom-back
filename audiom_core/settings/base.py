@@ -148,3 +148,27 @@ CELERY_ACCEPT_CONTENT = ["json"]
 CELERY_TASK_SERIALIZER = "json"
 CELERY_RESULT_SERIALIZER = "json"
 CELERY_RESULT_BACKEND = env.str("CELERY_RESULT_BACKEND", None)
+
+AWS_ACCESS_KEY_ID = env.str("AWS_ACCESS_KEY_ID")
+AWS_SECRET_ACCESS_KEY = env.str("AWS_SECRET_ACCESS_KEY")
+AWS_REGION_NAME = env.str("AWS_REGION_NAME")
+AWS_S3_ENDPOINT_URL = env.str("CEPH_ENDPOINT_URL")
+AWS_STORAGE_BUCKET_NAME = env.str("CEPH_BUCKET_NAME", "audiom_core_" + env.str("APP_ENV"))
+AWS_DEFAULT_ACL = env.str("AWS_DEFAULT_ACL", None)
+
+STORAGES = {
+    "default": {
+        "BACKEND": "storages.backends.s3boto3.S3Boto3Storage",
+        "OPTIONS": {
+            "access_key": AWS_ACCESS_KEY_ID,
+            "secret_key": AWS_SECRET_ACCESS_KEY,
+            "endpoint_url": AWS_S3_ENDPOINT_URL,
+            "bucket_name": AWS_STORAGE_BUCKET_NAME,
+            "region_name": AWS_REGION_NAME,
+            "querystring_auth": False,  # Important for Ceph
+            "signature_version": "s3v4",  # Important for Ceph
+            "custom_domain": None,
+            "default_acl": AWS_DEFAULT_ACL,
+        },
+    },
+}
