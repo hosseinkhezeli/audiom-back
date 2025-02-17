@@ -5,10 +5,11 @@ from album.models import Album
 
 
 class Artist(BaseContent):
-    persian_name = models.CharField(max_length=256)
-    english_name = models.CharField(max_length=256)
     bio = models.TextField(null=True)
     is_shown = models.BooleanField(default=False)
+    albums = models.ManyToManyField(
+        Album, through="ArtistAlbum"
+    )
 
 
 class ArtistAlbum(BaseModel):

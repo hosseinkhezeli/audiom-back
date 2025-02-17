@@ -33,6 +33,7 @@ class Image(BaseModel):
     
 
 class BaseContent(BaseModel):
+    info = models.JSONField()
     owner = models.ForeignKey(
         'subsystem.Subsystem', on_delete=models.PROTECT, related_name='contents'
     )
@@ -57,6 +58,14 @@ class BaseContent(BaseModel):
         related_name='%(class)s_contents_large',
         null=True
     )
+    thumbnail = models.ForeignKey(
+        'base.Image',
+        on_delete=models.PROTECT,
+        related_name='%(class)s_contents_thumbnail',
+        null=True
+    )
+    content_publish_datetime = models.DateTimeField(null=True)
+    system_publish_datetime = models.DateTimeField(null=True)
     canonical = models.CharField(max_length=256, blank=True, null=True)
     meta_title = models.CharField(max_length=256, blank=True, null=True)
     meta_description = models.TextField(blank=True, null=True)
@@ -65,3 +74,8 @@ class BaseContent(BaseModel):
 
     class Meta:
         abstract = True
+
+
+class SupportedLanguages(models.Model):
+    language_code = models.CharField(max_length=8)
+    order = models.FloatField(unique=True)
