@@ -10,8 +10,6 @@ from playlist.models import Playlist
 
 class Track(BaseContent):
     track_type = models.CharField(max_length=256, choices=TrackType.choices)
-    persian_name = models.CharField(max_length=256)
-    english_name = models.CharField(max_length=256)
     album = models.ForeignKey(
         Album, on_delete=models.PROTECT, related_name='tracks', null=True
     )
@@ -22,10 +20,12 @@ class Track(BaseContent):
     source = models.CharField(max_length=256, null=True)
     source_id = models.CharField(max_length=256, null=True)
     lyrics = models.TextField(null=True)
-    publish_datetime = models.DateTimeField()
     is_comming_soon = models.BooleanField(default=False)
     is_duplicate = models.BooleanField(default=False)
     redirect_link = models.URLField(null=True)
+    tags = models.ManyToManyField(Tag, through="TrackTag")
+    artists = models.ManyToManyField(Artist, through="TrackArtist")
+    playlists = models.ManyToManyField(Playlist, through="TrackPlaylist")
 
 
 class TrackTag(BaseModel):

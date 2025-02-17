@@ -6,13 +6,12 @@ from tag.models import Tag
 
 
 class Video(BaseContent):
-    persian_name = models.CharField(max_length=256)
-    english_name = models.CharField(max_length=256)
     source_link = models.URLField(null=True)
     vod_link = models.URLField()
     mp4_link = models.URLField(null=True)
     redirect_link = models.URLField(null=True)
     duration_in_seconds = models.IntegerField(null=True)
+    tags = models.ManyToManyField(Tag, through="VideoTag")
 
 
 class ArtistVideo(BaseModel):

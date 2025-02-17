@@ -79,6 +79,9 @@ DATABASES = {
     'default': env.db(),
 }
 
+CACHES = {
+    "default": env.cache()
+}
 
 # Password validation
 # https://docs.djangoproject.com/en/4.2/ref/settings/#auth-password-validators
@@ -172,3 +175,5 @@ STORAGES = {
         },
     },
 }
+
+DEFAULT_CONTENT_LANGUAGE = env.str('DEFAULT_CONTENT_LANGUAGE', 'FA-IR')
