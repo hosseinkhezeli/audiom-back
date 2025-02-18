@@ -6,9 +6,6 @@ from banner.models import Banner
 
 class Slider(BaseModel):
     title = models.CharField(max_length=256)
-    banners = models.ManyToManyField(
-        Banner, through="SliderBanner"
-    )
 
 
 class SliderBanner(BaseModel):

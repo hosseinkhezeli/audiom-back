@@ -9,9 +9,6 @@ class Campaign(BaseModel):
     image = models.ForeignKey(
         Image, on_delete=models.PROTECT, related_name="campaigns"
     )
-    playlists = models.ManyToManyField(
-        Playlist, through="CampaignPlaylist"
-    )
 
     def __str__(self):
         return self.title

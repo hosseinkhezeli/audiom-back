@@ -1,7 +1,5 @@
 from typing import Any
 
-from base.models import BaseContent
-
 
 async def extract_language_specific_content_info(obj: Any, target_language: str) -> dict[str, Any] | None:
     """
@@ -29,7 +27,7 @@ async def extract_language_specific_content_info(obj: Any, target_language: str)
         {"language": "es", "title": "Hola"}
     """
     
-    for language_traslated_info in obj.info:
-        if language_traslated_info['language'] == target_language:
-            return language_traslated_info
+    for language_specific_info in obj.info["language_specific_info"]:
+        if language_specific_info['language'] == target_language:
+            return language_specific_info
     return None

@@ -7,9 +7,6 @@ from album.models import Album
 class Artist(BaseContent):
     bio = models.TextField(null=True)
     is_shown = models.BooleanField(default=False)
-    albums = models.ManyToManyField(
-        Album, through="ArtistAlbum"
-    )
 
 
 class ArtistAlbum(BaseModel):

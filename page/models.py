@@ -5,7 +5,7 @@ from django.conf import settings
 
 from base.models import BaseModel
 from base.utils import extract_language_specific_content_info
-from page.consts import ContentTypeChoices
+from page.consts import ContentType, FrontCardType
 from artist.models import Artist
 from track.models import Track
 from album.models import Album
@@ -73,26 +73,14 @@ class Page(BaseModel):
     info = models.JSONField()
     objects = models.Manager()
     custom_objects = CustomPageManager()
-
-    def __str__(self):
-        return self.title
     
 
 class Row(BaseModel):
+    info = models.JSONField()
     page = models.ForeignKey(Page, on_delete=models.CASCADE, related_name='rows')
-    title = models.CharField(max_length=255)
-    content_type = models.CharField(max_length=32, choices=ContentTypeChoices.choices)
-    description = models.TextField(null=True, blank=True)
+    content_type = models.CharField(max_length=32, choices=ContentType.choices)
     sort_order = models.FloatField()
-    tracks = models.ManyToManyField(Track, through='TrackRow')
-    videos = models.ManyToManyField(Video, through='VideoRow')
-    artists = models.ManyToManyField(Artist, through='ArtistRow')
-    albums = models.ManyToManyField(Album, through='AlbumRow')
-    playlists = models.ManyToManyField(Playlist, through='PlaylistRow')
-    sliders = models.ManyToManyField(Slider, through='SliderRow')
-
-    def __str__(self):
-        return self.title
+    card_type = models.CharField(max_length=32, choices=FrontCardType.choices)
     
 
 class BaseContentRow(BaseModel):
@@ -127,7 +115,7 @@ class TrackRow(BaseContentRow):
         constraints = (
             models.UniqueConstraint(
                 fields=['row', 'track'], name='unique_track_row'
-            )
+            ),
         )
 
     def __init__(self, *args, **kwargs):
@@ -144,7 +132,7 @@ class VideoRow(BaseContentRow):
         constraints = (
             models.UniqueConstraint(
                 fields=['row', 'video'], name='unique_video_row'
-            )
+            ),
         )
 
     def __init__(self, *args, **kwargs):
@@ -161,7 +149,7 @@ class ArtistRow(BaseContentRow):
         constraints = (
             models.UniqueConstraint(
                 fields=['row', 'artist'], name='unique_artist_row'
-            )
+            ),
         )
     
     def __init__(self, *args, **kwargs):
@@ -178,7 +166,7 @@ class AlbumRow(BaseContentRow):
         constraints = (
             models.UniqueConstraint(
                 fields=['row', 'album'], name='unique_album_row'
-            )
+            ),
         )
     
     def __init__(self, *args, **kwargs):
@@ -197,7 +185,7 @@ class PlaylistRow(BaseContentRow):
         constraints = (
             models.UniqueConstraint(
                 fields=['row', 'playlist'], name='unique_playlist_row'
-            )
+            ),
         )
     
     def __init__(self, *args, **kwargs):
@@ -214,7 +202,7 @@ class SliderRow(BaseContentRow):
         constraints = (
             models.UniqueConstraint(
                 fields=['row', 'slider'], name='unique_slider_row'
-            )
+            ),
         )
     
     def __init__(self, *args, **kwargs):

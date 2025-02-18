@@ -1,3 +1,7 @@
 from django.contrib import admin
 
-# Register your models here.
+from artist.models import Artist, ArtistAlbum
+
+
+admin.site.register(Artist)
+admin.site.register(ArtistAlbum)

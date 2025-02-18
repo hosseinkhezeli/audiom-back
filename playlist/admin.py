@@ -1,3 +1,8 @@
 from django.contrib import admin
 
-# Register your models here.
+from playlist.models import Playlist, PlaylistGroup, PlaylistTag
+
+
+admin.site.register(Playlist)
+admin.site.register(PlaylistGroup)
+admin.site.register(PlaylistTag)

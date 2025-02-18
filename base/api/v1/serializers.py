@@ -2,7 +2,19 @@ from adrf.serializers import Serializer
 from rest_framework import serializers
 
 
-class CoverOutputSerializer(Serializer):
+class BaseOutputSerializer(Serializer):
+
+    def validate(self, data):
+        """
+        because we only use this serializer for output, we don't need to 
+        validate the data but since we may have passed the data keyword instead of
+        the instance keyword, we need to run is_valid before accessing the data 
+        attribute and if validation is not overridden it will add some overhead
+        to the code
+        """
+        return data
+
+class CoverOutputSerializer(BaseOutputSerializer):
     alt = serializers.CharField(max_length=1024, allow_null=True)
     thumbnail = serializers.URLField(allow_null=True)
     small = serializers.URLField(allow_null=True)

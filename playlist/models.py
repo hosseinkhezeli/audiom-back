@@ -7,15 +7,6 @@ from tag.models import Tag
 
 class Playlist(BaseContent):
     text = models.TextField(null=True)
-    groups = models.ManyToManyField(
-        Group, through="PlaylistGroup"
-    )
-    tags = models.ManyToManyField(
-        Tag, through="PlaylistTag"
-    )
-    tracks = models.ManyToManyField(
-        'track.Track', through="track.TrackPlaylist"
-    )
 
 
 class PlaylistTag(BaseModel):
