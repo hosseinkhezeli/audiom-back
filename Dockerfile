@@ -5,14 +5,6 @@ FROM docker.mci.dev/python:3.12-slim
 RUN echo 'Acquire::http { Proxy "http://apt-cacher.mci.dev:27246/"; }' > /etc/apt/apt.conf.d/01apt-proxy.conf
 RUN echo 'Acquire::https { Proxy "http://apt-cacher.mci.dev:27246/"; }' >> /etc/apt/apt.conf.d/01apt-proxy.conf
 
-RUN apt-get update &&\
-    DEBIAN_FRONTEND=noninteractive apt-get upgrade &&\
-    DEBIAN_FRONTEND=noninteractive apt-get install -y ffmpeg libmagic-dev postgresql-client &&\
-    apt-get clean &&\
-    apt-get autoclean &&\
-    apt-get remove &&\
-    apt-get autoremove -y
-
 COPY requirements.txt /app/requirements.txt
 WORKDIR /app
 ARG PIP_INDEX_URL
