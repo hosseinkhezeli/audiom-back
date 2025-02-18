@@ -1,5 +1,4 @@
-ARG CI_REGISTRY
-FROM ${CI_REGISTRY}/python:3.12-slim
+FROM docker.mci.dev/python:3.12-slim
 # RUN echo "for disable layer caching" ; \
 #     apk update ; apk upgrade ; apk add ffmpeg libmagic file postgresql-client; rm -rf /var/cache/apk/*
 
