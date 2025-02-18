@@ -73,9 +73,6 @@ class Page(BaseModel):
     info = models.JSONField()
     objects = models.Manager()
     custom_objects = CustomPageManager()
-
-    def __str__(self):
-        return self.title
     
 
 class Row(BaseModel):
@@ -84,12 +81,6 @@ class Row(BaseModel):
     content_type = models.CharField(max_length=32, choices=ContentType.choices)
     sort_order = models.FloatField()
     card_type = models.CharField(max_length=32, choices=FrontCardType.choices)
-
-    def __str__(self):
-        default_language_info = async_to_sync(extract_language_specific_content_info)(self.info, settings.DEFAULT_CONTENT_LANGUAGE)
-        if default_language_info:
-            return default_language_info.get("title")
-        return ""
     
 
 class BaseContentRow(BaseModel):
@@ -124,7 +115,7 @@ class TrackRow(BaseContentRow):
         constraints = (
             models.UniqueConstraint(
                 fields=['row', 'track'], name='unique_track_row'
-            )
+            ),
         )
 
     def __init__(self, *args, **kwargs):
@@ -141,7 +132,7 @@ class VideoRow(BaseContentRow):
         constraints = (
             models.UniqueConstraint(
                 fields=['row', 'video'], name='unique_video_row'
-            )
+            ),
         )
 
     def __init__(self, *args, **kwargs):
@@ -158,7 +149,7 @@ class ArtistRow(BaseContentRow):
         constraints = (
             models.UniqueConstraint(
                 fields=['row', 'artist'], name='unique_artist_row'
-            )
+            ),
         )
     
     def __init__(self, *args, **kwargs):
@@ -175,7 +166,7 @@ class AlbumRow(BaseContentRow):
         constraints = (
             models.UniqueConstraint(
                 fields=['row', 'album'], name='unique_album_row'
-            )
+            ),
         )
     
     def __init__(self, *args, **kwargs):
@@ -194,7 +185,7 @@ class PlaylistRow(BaseContentRow):
         constraints = (
             models.UniqueConstraint(
                 fields=['row', 'playlist'], name='unique_playlist_row'
-            )
+            ),
         )
     
     def __init__(self, *args, **kwargs):
@@ -211,7 +202,7 @@ class SliderRow(BaseContentRow):
         constraints = (
             models.UniqueConstraint(
                 fields=['row', 'slider'], name='unique_slider_row'
-            )
+            ),
         )
     
     def __init__(self, *args, **kwargs):

@@ -59,7 +59,7 @@ class PageReadOnlyViwset(APIView):
         return Response(data=page, status=status.HTTP_200_OK)
 
 
-class PageViwset(ModelViewSet):
+class PageModelViewSet(ModelViewSet):
 
     serializer_class = PageModelSerializer
 
@@ -67,7 +67,7 @@ class PageViwset(ModelViewSet):
         return Page.objects.all()
     
 
-class RowViwset(ModelViewSet):
+class RowModelViewSet(ModelViewSet):
 
     serializer_class = RowModelSerializer
 
@@ -75,7 +75,7 @@ class RowViwset(ModelViewSet):
         return Row.objects.all()
     
 
-class TrackRowViwset(ModelViewSet):
+class TrackRowModelViewSet(ModelViewSet):
 
     serializer_class = TrackRowModelSerializer
 
@@ -83,7 +83,7 @@ class TrackRowViwset(ModelViewSet):
         return TrackRow.objects.all()
     
 
-class VideoRowViwset(ModelViewSet):
+class VideoRowModelViewSet(ModelViewSet):
     
     serializer_class = VideoRowModelSerializer
 
@@ -91,7 +91,7 @@ class VideoRowViwset(ModelViewSet):
         return VideoRow.objects.all()
     
 
-class ArtistRowViwset(ModelViewSet):
+class ArtistRowModelViewSet(ModelViewSet):
     
     serializer_class = ArtistRowModelSerializer
 
@@ -99,7 +99,7 @@ class ArtistRowViwset(ModelViewSet):
         return ArtistRow.objects.all()
     
 
-class AlbumRowViwset(ModelViewSet):
+class AlbumRowModelViewSet(ModelViewSet):
 
     serializer_class = AlbumRowModelSerializer
 
@@ -107,7 +107,7 @@ class AlbumRowViwset(ModelViewSet):
         return AlbumRow.objects.all()
     
 
-class PlaylistRowViwset(ModelViewSet):
+class PlaylistRowModelViewSet(ModelViewSet):
 
     serializer_class = PlaylistRowModelSerializer
 
@@ -115,7 +115,7 @@ class PlaylistRowViwset(ModelViewSet):
         return PlaylistRow.objects.all()
     
 
-class SliderRowViwset(ModelViewSet):
+class SliderRowModelViewSet(ModelViewSet):
 
     serializer_class = SliderRowModelSerializer
 

@@ -4,7 +4,7 @@ from django.urls import path
 
 from page.api.v1.views import (
     PageReadOnlyViwset,
-    PageViwset,
+    PageModelViewSet,
     RowModelViewSet,
     TrackRowModelViewSet,
     VideoRowModelViewSet,
@@ -17,7 +17,7 @@ from page.api.v1.views import (
 
 router = DefaultRouter()
 
-router.register("/", PageViwset, basename="page")
+router.register("", PageModelViewSet, basename="page")
 router.register("row/", RowModelViewSet, basename="row")
 router.register("track-row/", TrackRowModelViewSet, basename="track-row")
 router.register("video-row/", VideoRowModelViewSet, basename="video-row")

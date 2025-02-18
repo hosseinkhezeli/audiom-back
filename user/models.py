@@ -6,7 +6,7 @@ from base.models import BaseModel, Image
 from subsystem.models import Subsystem
 
 
-class User(AbstractUser, BaseModel):
+class User(AbstractUser):
     mobile = models.CharField(
         max_length=11, unique=True, validators=[MinLengthValidator(11)],
     )

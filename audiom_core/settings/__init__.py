@@ -11,7 +11,4 @@ app_env = env.str("APP_ENV", default="stage")
 if app_env == "stage" or app_env == "production":
     from audiom_core.settings.deployment import *
 else:
-    try:
-        from audiom_core.settings.local import *
-    except:
-        ...
+    from audiom_core.settings.base import *

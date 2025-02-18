@@ -37,8 +37,22 @@ INSTALLED_APPS = [
     'corsheaders',
     'django_prometheus',
     'adrf',
-    'page',
-    'drf_spectacular'
+    'album.apps.AlbumConfig',
+    'artist.apps.ArtistConfig',
+    'banner.apps.BannerConfig',
+    'base.apps.BaseConfig',
+    'campaign.apps.CampaignConfig',
+    'feedback.apps.FeedbackConfig',
+    'group.apps.GroupConfig',
+    'page.apps.PageConfig',
+    'playlist.apps.PlaylistConfig',
+    'slider.apps.SliderConfig',
+    'subsystem.apps.SubsystemConfig',
+    'tag.apps.TagConfig',
+    'track.apps.TrackConfig',
+    'user.apps.UserConfig',
+    'video.apps.VideoConfig',
+    'drf_spectacular',
 ]
 
 MIDDLEWARE = [
@@ -49,7 +63,6 @@ MIDDLEWARE = [
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
-    'django.contrib.staticfiles',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
@@ -146,7 +159,7 @@ ENABLE_DEBUG_TOOLBAR = DEBUG
 
 if ENABLE_DEBUG_TOOLBAR:
     INSTALLED_APPS += ["debug_toolbar"]
-    MIDDLEWARE.append += ["debug_toolbar.middleware.DebugToolbarMiddleware",]
+    MIDDLEWARE += ["debug_toolbar.middleware.DebugToolbarMiddleware",]
 
     # DEBUG_TOOLBAR_PANELS = [
     #     "ddt_request_history.panels.request_history.RequestHistoryPanel",
@@ -169,8 +182,8 @@ CELERY_RESULT_BACKEND = env.str("CELERY_RESULT_BACKEND", None)
 AWS_ACCESS_KEY_ID = env.str("AWS_ACCESS_KEY_ID")
 AWS_SECRET_ACCESS_KEY = env.str("AWS_SECRET_ACCESS_KEY")
 AWS_REGION_NAME = env.str("AWS_REGION_NAME")
-AWS_S3_ENDPOINT_URL = env.str("CEPH_ENDPOINT_URL")
-AWS_STORAGE_BUCKET_NAME = env.str("CEPH_BUCKET_NAME", "audiom_core_" + env.str("APP_ENV"))
+AWS_S3_ENDPOINT_URL = env.str("AWS_S3_ENDPOINT_URL")
+AWS_STORAGE_BUCKET_NAME = env.str("AWS_STORAGE_BUCKET_NAME", "audiom_core_" + env.str("APP_ENV"))
 AWS_DEFAULT_ACL = env.str("AWS_DEFAULT_ACL", None)
 
 STORAGES = {
@@ -187,6 +200,9 @@ STORAGES = {
             "custom_domain": None,
             "default_acl": AWS_DEFAULT_ACL,
         },
+    },
+    "staticfiles": {
+        "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
     },
 }
 

@@ -1,3 +1,8 @@
 from django.contrib import admin
 
-# Register your models here.
+from video.models import Video, ArtistVideo, VideoTag
+
+
+admin.register(Video)
+admin.register(ArtistVideo)
+admin.register(VideoTag)

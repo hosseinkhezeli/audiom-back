@@ -17,7 +17,6 @@ from page.consts import (
 from page.api.v1.serializers import (
     RowValuesOutputSerializer,
     RowOutputSerializer,
-    PageBodySerializer,
     PageOutputSerializer,
 )
 from tag.consts import TagType
@@ -102,48 +101,6 @@ class PageBuilderV1:
             .filter(title=self.page_title)
             .first()
         )
-
-    def set_card_type(self, row: Row, obj: dict[str, Any]) -> None:
-        """
-        Sets the card type for a given row object.
-
-        The card type is determined based on the content type and tags of the row:
-        - For SLIDER content type, sets card_type to "banner"
-        - For PLAYLIST content type:
-            - Sets to "genre" if all playlists have at least one GENRE tag
-            - Sets to "mood" if all playlists have at least one MOOD tag
-            - Sets to "playlist" otherwise
-        - For other content types, sets card_type to the row's content_type value
-
-        Args:
-            row: Row object containing content_type and playlists data
-            obj: Dictionary to store the card_type value
-
-        Returns:
-            None - Modifies obj dictionary in place by setting "card_type" key
-        """
-
-        if row.content_type == ContentType.SLIDER:
-            obj["card_type"] = "banner"
-        elif row.content_type == ContentType.PLAYLIST:
-            if all(
-                [
-                    any([tag.tag_type == TagType.GENRE for tag in playlist.tags.all()])
-                    for playlist in row.playlists.all()
-                ]
-            ):
-                obj["card_type"] = "genre"
-            elif all(
-                [
-                    any([tag.tag_type == TagType.MOOD for tag in playlist.tags.all()])
-                    for playlist in row.playlists.all()
-                ]
-            ):
-                obj["card_type"] = "mood"
-            else:
-                obj["card_type"] = "playlist"
-        else:
-            obj["card_type"] = row.content_type
 
     def set_cover(self, content: BaseContent, obj: dict[str, Any]) -> None:
         data = {
@@ -248,7 +205,7 @@ class PageBuilderV1:
             Each dictionary includes:
                 - title (str|None): The row title in the specified language
                 - description (str|None): The row description in the specified language
-                - card_type (str): The type of card determined by set_card_type method
+                - card_type (str): The type of the frontend render card
                 - component_type (str): Mapped front-end component type
                 - values (Dict): Processed row values from build_row_values_object method
 
@@ -261,7 +218,7 @@ class PageBuilderV1:
             obj = {
                 "title": None,
                 "description": None,
-                "card_type": self.set_card_type(row, obj),
+                "card_type": row.card_type,
                 "component_type": BACK_CONTENT_TYPE_TO_FRONT_COMPONENT_TYPE_MAP[
                     row.content_type
                 ],
@@ -317,9 +274,8 @@ class PageBuilderV1:
 
         default_cache = caches["default"]
         page = self.get_page()
-        if not page and return_result:
+        if not page: 
             return None
-        # fix if page is not present and return_result is False
         data = {
             "body": self.build_page_body_object(page),
             "footer": {},

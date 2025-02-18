@@ -23,9 +23,6 @@ class Track(BaseContent):
     is_comming_soon = models.BooleanField(default=False)
     is_duplicate = models.BooleanField(default=False)
     redirect_link = models.URLField(null=True)
-    tags = models.ManyToManyField(Tag, through="TrackTag")
-    artists = models.ManyToManyField(Artist, through="TrackArtist")
-    playlists = models.ManyToManyField(Playlist, through="TrackPlaylist")
 
 
 class TrackTag(BaseModel):
