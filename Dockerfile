@@ -7,7 +7,7 @@ RUN echo 'Acquire::http { Proxy "http://apt-cacher.mci.dev:27246/"; }' > /etc/ap
 RUN echo 'Acquire::https { Proxy "http://apt-cacher.mci.dev:27246/"; }' >> /etc/apt/apt.conf.d/01apt-proxy.conf
 
 RUN apt-get update &&\
-    DEBIAN_FRONTEND=noninteractive apt-get upgrade &&\ 
+    DEBIAN_FRONTEND=noninteractive apt-get upgrade &&\
     DEBIAN_FRONTEND=noninteractive apt-get install -y ffmpeg libmagic-dev postgresql-client &&\
     apt-get clean &&\
     apt-get autoclean &&\
@@ -29,5 +29,5 @@ ENV DJANGO_SUPERUSER_USERNAME='admin'
 ENV DJANGO_SUPERUSER_PASSWORD='audiom'
 ENV DJANGO_SUPERUSER_EMAIL='admin@audiom.ir'
 
-CMD ["sh", "start_audiom.sh"]
+CMD ["sh", "start.sh"]
 EXPOSE 8000
