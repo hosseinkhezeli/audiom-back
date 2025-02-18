@@ -5,7 +5,7 @@ from django.conf import settings
 
 from base.models import BaseModel
 from base.utils import extract_language_specific_content_info
-from page.consts import ContentTypeChoices
+from page.consts import ContentType, FrontCardType
 from artist.models import Artist
 from track.models import Track
 from album.models import Album
@@ -79,20 +79,17 @@ class Page(BaseModel):
     
 
 class Row(BaseModel):
+    info = models.JSONField()
     page = models.ForeignKey(Page, on_delete=models.CASCADE, related_name='rows')
-    title = models.CharField(max_length=255)
-    content_type = models.CharField(max_length=32, choices=ContentTypeChoices.choices)
-    description = models.TextField(null=True, blank=True)
+    content_type = models.CharField(max_length=32, choices=ContentType.choices)
     sort_order = models.FloatField()
-    tracks = models.ManyToManyField(Track, through='TrackRow')
-    videos = models.ManyToManyField(Video, through='VideoRow')
-    artists = models.ManyToManyField(Artist, through='ArtistRow')
-    albums = models.ManyToManyField(Album, through='AlbumRow')
-    playlists = models.ManyToManyField(Playlist, through='PlaylistRow')
-    sliders = models.ManyToManyField(Slider, through='SliderRow')
+    card_type = models.CharField(max_length=32, choices=FrontCardType.choices)
 
     def __str__(self):
-        return self.title
+        default_language_info = async_to_sync(extract_language_specific_content_info)(self.info, settings.DEFAULT_CONTENT_LANGUAGE)
+        if default_language_info:
+            return default_language_info.get("title")
+        return ""
     
 
 class BaseContentRow(BaseModel):

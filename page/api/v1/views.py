@@ -1,11 +1,24 @@
-from adrf.viewsets import ReadOnlyModelViewSet
+from asgiref.sync import sync_to_async
+from adrf.views import APIView
+from adrf.viewsets import ModelViewSet
 from rest_framework.exceptions import ValidationError
 from rest_framework import status
+from rest_framework.response import Response
 
 from django.utils.translation import gettext_lazy as _
-from django.db.models import Prefetch
+from django.core.cache import caches
+from django.conf import settings
 
-from page.api.v1.serializers import PageOutputSerializer
+from page.api.v1.serializers import (
+    PageModelSerializer,
+    RowModelSerializer,
+    TrackRowModelSerializer,
+    VideoRowModelSerializer,
+    ArtistRowModelSerializer,
+    AlbumRowModelSerializer,
+    PlaylistRowModelSerializer,
+    SliderRowModelSerializer,
+)
 from page.models import (
     Page,
     Row,
@@ -16,67 +29,95 @@ from page.models import (
     PlaylistRow,
     SliderRow,
 )
+from page.utils import PageBuilderV1
 from playlist.models import PlaylistTag
 from slider.models import SliderBanner
 
 
-class PageReadOnlyViwset(ReadOnlyModelViewSet):
+class PageReadOnlyViwset(APIView):
 
-    serializer_class = PageOutputSerializer
+    async def get(self, request, *args, **kwargs):
+        page_title = self.request.query_params.get("title")
+        if not page_title:
+            raise ValidationError(
+                "Page title is required", code=status.HTTP_400_BAD_REQUEST
+            )
+        language_code = self.request.headers.get(
+            "accept-language", settings.DEFAULT_CONTENT_LANGUAGE
+        )
+        if not language_code:
+            language_code = settings.DEFAULT_CONTENT_LANGUAGE
+        default_cache = caches["default"]
+        page = await default_cache.aget(
+            await sync_to_async(PageBuilderV1.get_cache_key)(page_title, language_code)
+        )
+        if not page:
+            builder = PageBuilderV1(language_code=language_code, page_title=page_title)
+            page = await sync_to_async(builder.build)(return_result=True)
+        if not page:
+            raise ValidationError(_("Page not found"), code=status.HTTP_404_NOT_FOUND)
+        return Response(data=page, status=status.HTTP_200_OK)
+
+
+class PageViwset(ModelViewSet):
+
+    serializer_class = PageModelSerializer
 
     async def get_queryset(self):
-        page_title = self.request.query_params.get('title')
-        if not page_title:
-            raise ValidationError("Page title is required", code=status.HTTP_400_BAD_REQUEST)
-        return Page.objects.filter(
-            title=page_title
-        ).prefetch_related(
-            Prefetch(
-                'rows',
-            ).prefetch_related(
-                Prefetch(
-                    'tracks',
-                    queryset=TrackRow.objects.select_related('track'),
-                ),
-                Prefetch(
-                    'videos',
-                    queryset=VideoRow.objects.select_related('video'),
-                ),
-                Prefetch(
-                    'artists',
-                    queryset=ArtistRow.objects.select_related('artist'),
-                ),
-                Prefetch(
-                    'albums',
-                    queryset=AlbumRow.objects.select_related('album'),
-                ),
-                Prefetch(
-                    'playlists',
-                    queryset=(
-                        PlaylistRow.objects
-                        .select_related('playlist')
-                        .prefetch_related(
-                            Prefetch(
-                                "playlist__tags",
-                                queryset=PlaylistTag.objects.select_related("tag"),
-                            ),
-                        ).annotate(
-                            tag_type="tag__type",
-                        )
-                    )
-                ),
-                Prefetch(
-                    'sliders',
-                    queryset=(
-                        SliderRow.objects
-                        .select_related('slider')
-                        .prefetch_related(
-                            Prefetch(
-                                "slider__banners",
-                                queryset=SliderBanner.objects.select_related("banner"),
-                            ),
-                        )
-                    ),
-                ),
-            )
-        )
+        return Page.objects.all()
+    
+
+class RowViwset(ModelViewSet):
+
+    serializer_class = RowModelSerializer
+
+    async def get_queryset(self):
+        return Row.objects.all()
+    
+
+class TrackRowViwset(ModelViewSet):
+
+    serializer_class = TrackRowModelSerializer
+
+    async def get_queryset(self):
+        return TrackRow.objects.all()
+    
+
+class VideoRowViwset(ModelViewSet):
+    
+    serializer_class = VideoRowModelSerializer
+
+    async def get_queryset(self):
+        return VideoRow.objects.all()
+    
+
+class ArtistRowViwset(ModelViewSet):
+    
+    serializer_class = ArtistRowModelSerializer
+
+    async def get_queryset(self):
+        return ArtistRow.objects.all()
+    
+
+class AlbumRowViwset(ModelViewSet):
+
+    serializer_class = AlbumRowModelSerializer
+
+    async def get_queryset(self):
+        return AlbumRow.objects.all()
+    
+
+class PlaylistRowViwset(ModelViewSet):
+
+    serializer_class = PlaylistRowModelSerializer
+
+    async def get_queryset(self):
+        return PlaylistRow.objects.all()
+    
+
+class SliderRowViwset(ModelViewSet):
+
+    serializer_class = SliderRowModelSerializer
+
+    async def get_queryset(self):
+        return SliderRow.objects.all()

@@ -37,6 +37,8 @@ INSTALLED_APPS = [
     'corsheaders',
     'django_prometheus',
     'adrf',
+    'page',
+    'drf_spectacular'
 ]
 
 MIDDLEWARE = [
@@ -102,6 +104,18 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
+REST_FRAMEWORK = {
+    # YOUR SETTINGS
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+}
+
+SPECTACULAR_SETTINGS = {
+    'TITLE': 'Audiom Core API',
+    'DESCRIPTION': 'API for Audiom Core',
+    'VERSION': '1.0.0',
+    'SERVE_INCLUDE_SCHEMA': True,
+    # OTHER SETTINGS
+}
 
 # Internationalization
 # https://docs.djangoproject.com/en/4.2/topics/i18n/
