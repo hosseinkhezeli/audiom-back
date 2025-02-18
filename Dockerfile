@@ -8,8 +8,8 @@ RUN echo 'Acquire::https { Proxy "http://apt-cacher.mci.dev:27246/"; }' >> /etc/
 COPY requirements.txt /app/requirements.txt
 WORKDIR /app
 ARG PIP_INDEX_URL
-RUN pip3 install --upgrade pip
-RUN pip3 install --index-url ${PIP_INDEX_URL} -r requirements.txt --no-cache-dir
+RUN pip install --upgrade pip
+RUN pip install -r requirements.txt --no-cache-dir
 
 COPY . .
 
