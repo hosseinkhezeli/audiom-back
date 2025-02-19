@@ -1,5 +1,7 @@
-from adrf.serializers import Serializer
+from adrf.serializers import Serializer, ModelSerializer
 from rest_framework import serializers
+
+from base.models import Image
 
 
 class BaseOutputSerializer(Serializer):
@@ -20,3 +22,10 @@ class CoverOutputSerializer(BaseOutputSerializer):
     small = serializers.URLField(allow_null=True)
     medium = serializers.URLField(allow_null=True)
     large = serializers.URLField(allow_null=True)
+
+
+class ImageModelSerializer(ModelSerializer):
+    
+    class Meta:
+        model = Image
+        fields = "__all__"

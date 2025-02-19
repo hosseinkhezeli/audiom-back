@@ -1,5 +1,6 @@
 import environ
 import warnings
+import os
 from pathlib import Path
 from corsheaders.defaults import default_headers
 
@@ -147,6 +148,7 @@ AUTH_USER_MODEL = 'user.User'
 # https://docs.djangoproject.com/en/4.2/howto/static-files/
 
 STATIC_URL = 'static/'
+STATIC_ROOT = os.path.join(BASE_DIR, 'static')
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/4.2/ref/settings/#default-auto-field
@@ -181,14 +183,14 @@ CELERY_RESULT_BACKEND = env.str("CELERY_RESULT_BACKEND", None)
 
 AWS_ACCESS_KEY_ID = env.str("AWS_ACCESS_KEY_ID")
 AWS_SECRET_ACCESS_KEY = env.str("AWS_SECRET_ACCESS_KEY")
-AWS_REGION_NAME = env.str("AWS_REGION_NAME")
+AWS_REGION_NAME = None
 AWS_S3_ENDPOINT_URL = env.str("AWS_S3_ENDPOINT_URL")
 AWS_STORAGE_BUCKET_NAME = env.str("AWS_STORAGE_BUCKET_NAME", "audiom_core_" + env.str("APP_ENV"))
-AWS_DEFAULT_ACL = env.str("AWS_DEFAULT_ACL", None)
+AWS_DEFAULT_ACL = None
 
 STORAGES = {
     "default": {
-        "BACKEND": "storages.backends.s3boto3.S3Boto3Storage",
+        "BACKEND": "storages.backends.s3.S3Storage",
         "OPTIONS": {
             "access_key": AWS_ACCESS_KEY_ID,
             "secret_key": AWS_SECRET_ACCESS_KEY,
@@ -196,7 +198,7 @@ STORAGES = {
             "bucket_name": AWS_STORAGE_BUCKET_NAME,
             "region_name": AWS_REGION_NAME,
             "querystring_auth": False,  # Important for Ceph
-            "signature_version": "s3v4",  # Important for Ceph
+            "signature_version": "s3",  # Important for Ceph
             "custom_domain": None,
             "default_acl": AWS_DEFAULT_ACL,
         },

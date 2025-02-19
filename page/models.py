@@ -97,7 +97,7 @@ class BaseContentRow(BaseModel):
         variable_content_info = (
             async_to_sync(
                 extract_language_specific_content_info
-            )(getattr(self, self.variable_content), settings.DEFAULT_CONTENT_LANGUAGE)
+            )(getattr(self, self.variable_content).info, settings.DEFAULT_CONTENT_LANGUAGE)
         )
         return (
             row_content_info.get("title") 
