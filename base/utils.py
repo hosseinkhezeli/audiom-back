@@ -27,7 +27,7 @@ async def extract_language_specific_content_info(obj: Any, target_language: str)
         {"language": "es", "title": "Hola"}
     """
     
-    for language_specific_info in obj.info["language_specific_info"]:
+    for language_specific_info in obj["language_specific_info"]:
         if language_specific_info['language'] == target_language:
             return language_specific_info
     return None
