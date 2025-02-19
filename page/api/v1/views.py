@@ -4,6 +4,8 @@ from adrf.viewsets import ModelViewSet
 from rest_framework.exceptions import ValidationError
 from rest_framework import status
 from rest_framework.response import Response
+from drf_spectacular.utils import extend_schema, OpenApiParameter
+from drf_spectacular.types import OpenApiTypes
 
 from django.utils.translation import gettext_lazy as _
 from django.core.cache import caches
@@ -36,6 +38,11 @@ from slider.models import SliderBanner
 
 class PageReadOnlyViwset(APIView):
 
+    @extend_schema(
+        parameters=[
+            OpenApiParameter("title", OpenApiTypes.STR)
+        ],
+    )
     async def get(self, request, *args, **kwargs):
         page_title = self.request.query_params.get("title")
         if not page_title:
@@ -63,7 +70,7 @@ class PageModelViewSet(ModelViewSet):
 
     serializer_class = PageModelSerializer
 
-    async def get_queryset(self):
+    def get_queryset(self):
         return Page.objects.all()
     
 
@@ -71,7 +78,7 @@ class RowModelViewSet(ModelViewSet):
 
     serializer_class = RowModelSerializer
 
-    async def get_queryset(self):
+    def get_queryset(self):
         return Row.objects.all()
     
 
@@ -79,7 +86,7 @@ class TrackRowModelViewSet(ModelViewSet):
 
     serializer_class = TrackRowModelSerializer
 
-    async def get_queryset(self):
+    def get_queryset(self):
         return TrackRow.objects.all()
     
 
@@ -87,7 +94,7 @@ class VideoRowModelViewSet(ModelViewSet):
     
     serializer_class = VideoRowModelSerializer
 
-    async def get_queryset(self):
+    def get_queryset(self):
         return VideoRow.objects.all()
     
 
@@ -95,7 +102,7 @@ class ArtistRowModelViewSet(ModelViewSet):
     
     serializer_class = ArtistRowModelSerializer
 
-    async def get_queryset(self):
+    def get_queryset(self):
         return ArtistRow.objects.all()
     
 
@@ -103,7 +110,7 @@ class AlbumRowModelViewSet(ModelViewSet):
 
     serializer_class = AlbumRowModelSerializer
 
-    async def get_queryset(self):
+    def get_queryset(self):
         return AlbumRow.objects.all()
     
 
@@ -111,7 +118,7 @@ class PlaylistRowModelViewSet(ModelViewSet):
 
     serializer_class = PlaylistRowModelSerializer
 
-    async def get_queryset(self):
+    def get_queryset(self):
         return PlaylistRow.objects.all()
     
 
@@ -119,5 +126,5 @@ class SliderRowModelViewSet(ModelViewSet):
 
     serializer_class = SliderRowModelSerializer
 
-    async def get_queryset(self):
+    def get_queryset(self):
         return SliderRow.objects.all()
