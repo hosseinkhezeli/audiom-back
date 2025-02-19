@@ -97,6 +97,9 @@ class BaseContent(BaseModel):
         abstract = True
 
 
-class SupportedLanguages(models.Model):
+class SupportedLanguages(BaseModel):
     language_code = models.CharField(max_length=8)
     order = models.FloatField(unique=True)
+
+    def __str__(self):
+        return self.language_code

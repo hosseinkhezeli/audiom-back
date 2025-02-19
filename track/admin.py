@@ -9,8 +9,8 @@ from track.models import (
 )
 
 
-admin.register(Track)
-admin.register(TrackTag)
-admin.register(TrackArtist)
-admin.register(RelatedTrack)
-admin.register(TrackPlaylist)
+admin.site.register(Track)
+admin.site.register(TrackTag)
+admin.site.register(TrackArtist)
+admin.site.register(RelatedTrack)
+admin.site.register(TrackPlaylist)
