@@ -1,4 +1,4 @@
 python3 manage.py migrate;
 # python3 manage.py createsuperuser --noinput
 python3 manage.py collectstatic --noinput
-gunicorn audiom_core.asgi --bind 0.0.0.0:8000 -k uvicorn.workers.UvicornWorker -w 4  --access-logfile gunicorn_access.log --access-logformat '%({origin}i)s'
+gunicorn audiom_core.asgi --bind 0.0.0.0:8000 -k uvicorn.workers.UvicornWorker -w 4  --access-logfile gunicorn_access.log --access-logformat '{"timestamp":"%(t)s","remote_addr":"%(h)s","request_method":"%(m)s","host":"%(h)s","request_uri":"%(U)s","status":%(s)s,"bytes_sent":"%({content-length}i)s","http_referer":"%({referer}i)s","http_user_agent":"%(a)s","X-Trace-Id":"%({x-trace-id}i)s","X-Token":"%({x-token}i)s","X-Device-id":"%({x-device-id}i)s","X-User-Id":"%({x-user-id}i)s","X-Web-Id":"%({x-web-id}i)s","X-Client":"%({x-client}i)s","X-Real-Ip":"%(h)s","Host":"%({host}i)s","request_time":%(M)d,"upstream_response_time":%(M)d,"params":"%(q)s","event_name": "%(e)s","scope":"%(S)s","x-forwarded-for":"%({x-forwarded-for}i)s","Cookie":"%({cookie}i)s", "origin": "%({origin}i)s"}'
