@@ -13,8 +13,8 @@ class Track(BaseContent):
     album = models.ForeignKey(
         Album, on_delete=models.PROTECT, related_name='tracks', null=True
     )
-    track_128kb_url = models.URLField(null=True)
-    track_320kb_url = models.URLField(null=True)
+    track_128kb_url = models.FileField(null=True)
+    track_320kb_url = models.FileField(null=True)
     duration_in_seconds = models.IntegerField(null=True)
     is_remix = models.BooleanField(default=False)
     source = models.CharField(max_length=256, null=True)
