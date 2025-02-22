@@ -13,11 +13,11 @@ class Migration(migrations.Migration):
         migrations.AlterField(
             model_name="track",
             name="track_128kb_url",
-            field=models.FileField(null=True, upload_to=""),
+            field=models.FileField(null=True, upload_to="tracks/"),
         ),
         migrations.AlterField(
             model_name="track",
             name="track_320kb_url",
-            field=models.FileField(null=True, upload_to=""),
+            field=models.FileField(null=True, upload_to="tracks/"),
         ),
     ]
