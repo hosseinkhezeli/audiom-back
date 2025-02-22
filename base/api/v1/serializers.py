@@ -16,6 +16,7 @@ class BaseOutputSerializer(Serializer):
         """
         return data
 
+
 class CoverOutputSerializer(BaseOutputSerializer):
     alt = serializers.CharField(max_length=1024, allow_null=True)
     thumbnail = serializers.URLField(allow_null=True)

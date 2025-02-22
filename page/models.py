@@ -17,59 +17,61 @@ from playlist.models import Playlist, PlaylistTag
 class CustomPageManager(models.Manager):
 
     def full_page_base_queryset(self):
-        self.get_queryset().prefetch_related(
+        return self.get_queryset().prefetch_related(
             models.Prefetch(
                 'rows',
-            ).prefetch_related(
-                models.Prefetch(
-                    'tracks',
-                    queryset=TrackRow.objects.select_related('track'),
-                ),
-                models.Prefetch(
-                    'videos',
-                    queryset=VideoRow.objects.select_related('video'),
-                ),
-                models.Prefetch(
-                    'artists',
-                    queryset=ArtistRow.objects.select_related('artist'),
-                ),
-                models.Prefetch(
-                    'albums',
-                    queryset=AlbumRow.objects.select_related('album'),
-                ),
-                models.Prefetch(
-                    'playlists',
-                    queryset=(
-                        PlaylistRow.objects
-                        .select_related('playlist')
-                        .prefetch_related(
-                            models.Prefetch(
-                                "playlist__tags",
-                                queryset=PlaylistTag.objects.select_related("tag"),
-                            ),
-                        ).annotate(
-                            tag_type="tag__type",
-                        )
-                    )
-                ),
-                models.Prefetch(
-                    'sliders',
-                    queryset=(
-                        SliderRow.objects
-                        .select_related('slider')
-                        .prefetch_related(
-                            models.Prefetch(
-                                "slider__banners",
-                                queryset=SliderBanner.objects.select_related("banner"),
-                            ),
+                queryset=Row.objects.prefetch_related(
+                    models.Prefetch(
+                        'tracks',
+                        queryset=TrackRow.objects.select_related('track'),
+                    ),
+                    models.Prefetch(
+                        'videos',
+                        queryset=VideoRow.objects.select_related('video'),
+                    ),
+                    models.Prefetch(
+                        'artists',
+                        queryset=ArtistRow.objects.select_related('artist'),
+                    ),
+                    models.Prefetch(
+                        'albums',
+                        queryset=AlbumRow.objects.select_related('album'),
+                    ),
+                    models.Prefetch(
+                        'playlists',
+                        queryset=(
+                            PlaylistRow.objects
+                            .select_related('playlist')
+                            .prefetch_related(
+                                models.Prefetch(
+                                    "playlist__tags",
+                                    queryset=PlaylistTag.objects.select_related("tag"),
+                                ),
+                            ).annotate(
+                                tag_type=models.F("playlist__tags__tag__tag_type"),
+                            )
                         )
                     ),
-                ),
+                    models.Prefetch(
+                        'sliders',
+                        queryset=(
+                            SliderRow.objects
+                            .select_related('slider')
+                            .prefetch_related(
+                                models.Prefetch(
+                                    "slider__banners",
+                                    queryset=SliderBanner.objects.select_related("banner"),
+                                ),
+                            )
+                        ),
+                    ),
+                )
             )
         )
 
 
 class Page(BaseModel):
+    internal_title = models.CharField(max_length=64, unique=True, null=True)
     info = models.JSONField()
     objects = models.Manager()
     custom_objects = CustomPageManager()

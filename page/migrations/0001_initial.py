@@ -46,6 +46,7 @@ class Migration(migrations.Migration):
                 ("updated_at", models.DateTimeField(auto_now=True)),
                 ("is_active", models.BooleanField(default=True)),
                 ("info", models.JSONField()),
+                ("internal_title", models.CharField(max_length=64, null=True, unique=True)),
             ],
             options={
                 "abstract": False,
