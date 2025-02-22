@@ -33,6 +33,16 @@ CONTENT_TYPE_TO_ROW_FIELD_MAP = {
 }
 
 
+ROW_MIXIN_MIDTABLE_NAME_TO_MIXED_ENTITY_COLUMN_MAP = {
+    "tracks": "track",
+    "videos": "video",
+    "artists": "artist",
+    "albums": "album",
+    "playlists": "playlist",
+    "sliders": "slider",
+}
+
+
 BACK_CONTENT_TYPE_TO_FRONT_COMPONENT_TYPE_MAP = {
     ContentType.TRACK: 'list',
     ContentType.VIDEO: 'list',

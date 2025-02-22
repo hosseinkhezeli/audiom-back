@@ -49,9 +49,10 @@ class PageReadOnlyViwset(APIView):
             raise ValidationError(
                 "Page title is required", code=status.HTTP_400_BAD_REQUEST
             )
-        language_code = self.request.headers.get(
-            "accept-language", settings.DEFAULT_CONTENT_LANGUAGE
-        )
+        # language_code = self.request.headers.get(
+        #     "accept-language", settings.DEFAULT_CONTENT_LANGUAGE
+        # )
+        language_code = None
         if not language_code:
             language_code = settings.DEFAULT_CONTENT_LANGUAGE
         default_cache = caches["default"]

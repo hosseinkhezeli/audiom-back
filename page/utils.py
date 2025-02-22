@@ -13,10 +13,12 @@ from page.consts import (
     CONTENT_TYPE_TO_ROW_FIELD_MAP,
     ContentType,
     BACK_CONTENT_TYPE_TO_FRONT_COMPONENT_TYPE_MAP,
+    ROW_MIXIN_MIDTABLE_NAME_TO_MIXED_ENTITY_COLUMN_MAP,
 )
 from page.api.v1.serializers import (
     RowValuesOutputSerializer,
     RowOutputSerializer,
+    PageBodyOutputSerializer,
     PageOutputSerializer,
 )
 from tag.consts import TagType
@@ -98,7 +100,7 @@ class PageBuilderV1:
 
         return (
             Page.custom_objects.full_page_base_queryset()
-            .filter(title=self.page_title)
+            .filter(internal_title=self.page_title)
             .first()
         )
 
@@ -126,12 +128,14 @@ class PageBuilderV1:
             data["thumbnail"] = content.thumbnail.image
             data["alt"] = content.thumbnail.alt
         
-        return CoverOutputSerializer(data=data).is_valid().data
+        serializer_instance = CoverOutputSerializer(data=data)
+        serializer_instance.is_valid()
+        return serializer_instance.data
 
     def set_name(self, content: BaseContent, obj: dict[str, Any]) -> None:
         obj["name"] = None
         language_specific_info = self.synced_extract_language_specific_content_info(
-            content, self.language_code
+            content.info, self.language_code
         )
         if language_specific_info:
             obj["name"] = language_specific_info.get(
@@ -140,13 +144,13 @@ class PageBuilderV1:
 
     def set_artists(self, content: BaseContent, obj: dict[str, Any]) -> None:
         obj["artists"] = []
-        for artist in content.artists.all():
+        for track_artist in content.artists.all():
             data = {
-                "id": artist.id,
+                "id": track_artist.artist.id,
                 "name": None,
             }
             language_specific_info = self.synced_extract_language_specific_content_info(
-                artist, self.language_code
+                track_artist.artist.info, self.language_code
             )
             if language_specific_info:
                 data["name"] = language_specific_info.get(
@@ -177,17 +181,20 @@ class PageBuilderV1:
         for record in getattr(
             row, CONTENT_TYPE_TO_ROW_FIELD_MAP[row.content_type]
         ).all():
+            related_content = getattr(record, ROW_MIXIN_MIDTABLE_NAME_TO_MIXED_ENTITY_COLUMN_MAP[CONTENT_TYPE_TO_ROW_FIELD_MAP[row.content_type]])
             obj = {}
-            if hasattr(record, "id"):
-                obj["id"] = record.id
-            if hasattr(record, "link"):
-                obj["link"] = record.link
+            if hasattr(related_content, "id"):
+                obj["id"] = related_content.id
+            if hasattr(related_content, "link"):
+                obj["link"] = related_content.link
             obj["content_type"] = row.content_type
-            self.set_cover(record, obj)
-            self.set_name(record, obj)
-            self.set_artists(record, obj)
+            self.set_cover(related_content, obj)
+            self.set_name(related_content, obj)
+            self.set_artists(related_content, obj)
             data.append(obj)
-        return RowValuesOutputSerializer(data=data, many=True).is_valid().data
+        serializer_instance = RowValuesOutputSerializer(data=data, many=True)
+        serializer_instance.is_valid()
+        return serializer_instance.data
 
     def build_row_object(self, rows: QuerySet[Row]) -> list[dict[str, Any]]:
         """
@@ -226,14 +233,16 @@ class PageBuilderV1:
             }
             language_specific_row_info = (
                 self.synced_extract_language_specific_content_info(
-                    row, self.language_code
+                    row.info, self.language_code
                 )
             )
             if language_specific_row_info:
                 obj["title"] = language_specific_row_info.get("title")
                 obj["description"] = language_specific_row_info.get("description")
             data.append(obj)
-        return RowOutputSerializer(data=data, many=True).is_valid().data
+        serializer_instance = RowOutputSerializer(data=data, many=True)
+        serializer_instance.is_valid()
+        return serializer_instance.data
 
     def build_page_body_object(self, page: Page) -> dict[str, Any]:
         """
@@ -255,7 +264,9 @@ class PageBuilderV1:
         data = {
             "rows": self.build_row_object(page.rows.all()),
         }
-        return PageBodySerializer(data=data).is_valid().data
+        serializer_instance = PageBodyOutputSerializer(data=data)
+        serializer_instance.is_valid()
+        return serializer_instance.data
 
     def build(self, return_result: bool = False) -> dict[str, Any] | None:
         """
@@ -281,7 +292,9 @@ class PageBuilderV1:
             "footer": {},
             "header": {},
         }
-        page_data = PageOutputSerializer(data=data).is_valid().data
-        default_cache.set(self.get_cache_key, page_data)
+        serializer_instance = PageOutputSerializer(data=data)
+        serializer_instance.is_valid()
+        page_data = serializer_instance.data
+        default_cache.set(self.get_cache_key(self.page_title, self.language_code), page_data)
         if return_result:
             return page_data

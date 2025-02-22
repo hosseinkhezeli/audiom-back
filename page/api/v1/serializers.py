@@ -42,9 +42,9 @@ class PageFooterOutputSerializer(BaseOutputSerializer): ...
 
 
 class PageOutputSerializer(BaseOutputSerializer):
-    body = PageBodyOutputSerializer(read_only=True)
-    header = PageHeaderOutputSerializer(read_only=True)
-    footer = PageFooterOutputSerializer(read_only=True)
+    body = PageBodyOutputSerializer()
+    header = PageHeaderOutputSerializer()
+    footer = PageFooterOutputSerializer()
 
 
 class PageModelSerializer(ModelSerializer):
