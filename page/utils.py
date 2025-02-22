@@ -130,7 +130,7 @@ class PageBuilderV1:
         
         serializer_instance = CoverOutputSerializer(data=data)
         serializer_instance.is_valid()
-        return serializer_instance.data
+        obj["cover"] = serializer_instance.data
 
     def set_name(self, content: BaseContent, obj: dict[str, Any]) -> None:
         obj["name"] = None
