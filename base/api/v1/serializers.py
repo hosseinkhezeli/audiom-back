@@ -19,10 +19,10 @@ class BaseOutputSerializer(Serializer):
 
 class CoverOutputSerializer(BaseOutputSerializer):
     alt = serializers.CharField(max_length=1024, allow_null=True)
-    thumbnail = serializers.URLField(allow_null=True)
-    small = serializers.URLField(allow_null=True)
-    medium = serializers.URLField(allow_null=True)
-    large = serializers.URLField(allow_null=True)
+    thumbnail = serializers.FileField(allow_null=True)
+    small = serializers.FileField(allow_null=True)
+    medium = serializers.FileField(allow_null=True)
+    large = serializers.FileField(allow_null=True)
 
 
 class ImageModelSerializer(ModelSerializer):
