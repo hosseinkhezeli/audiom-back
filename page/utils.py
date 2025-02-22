@@ -113,19 +113,19 @@ class PageBuilderV1:
         }
         
         if hasattr(content, "image_small"):
-            data["small"] = content.image_small.image
+            data["small"] = content.image_small.image.url
             data["alt"] = content.image_small.alt
         
         if hasattr(content, "image_medium"):
-            data["medium"] = content.image_medium.image
+            data["medium"] = content.image_medium.image.url
             data["alt"] = content.image_medium.alt
         
         if hasattr(content, "image_large"):
-            data["large"] = content.image_large.image
+            data["large"] = content.image_large.image.url
             data["alt"] = content.image_large.alt
         
         if hasattr(content, "thumbnail"):
-            data["thumbnail"] = content.thumbnail.image
+            data["thumbnail"] = content.thumbnail.image.url
             data["alt"] = content.thumbnail.alt
         
         serializer_instance = CoverOutputSerializer(data=data)
